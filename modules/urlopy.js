@@ -127,7 +127,8 @@ function registerUrlopyModule(client, getMember) {
         return interaction.editReply(`✅ Wniosek #${id} został złożony i wysłany na ${channel}.`);
       }
       if (interaction.isButton() && interaction.customId.startsWith("sw_urlop_")) {
-        const [, action, rawId] = interaction.customId.split(":");
+        const [buttonPrefix, rawId] = interaction.customId.split(":");
+        const action = buttonPrefix.endsWith("_ok") ? "ok" : "no";
         if (!isApprover(interaction.member)) return interaction.reply({ content: "❌ Tylko Generał lub Generał inspektor może rozpatrywać wnioski urlopowe.", flags: MessageFlags.Ephemeral });
         const request = db.requests.find(r => r.id === Number(rawId));
         if (!request || request.status !== "oczekujący") return interaction.reply({ content: "❌ Ten wniosek został już rozpatrzony lub nie istnieje.", flags: MessageFlags.Ephemeral });
