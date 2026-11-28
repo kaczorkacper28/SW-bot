@@ -25,6 +25,7 @@ const { registerStopnieModule } = require("./modules/stopnie");
 const { registerDokumentyModule } = require("./modules/dokumenty");
 const { registerPropozycjeModule } = require("./modules/propozycje");
 const { registerWyplatyModule } = require("./modules/wyplaty");
+const { registerUrlopyModule } = require("./modules/urlopy");
 
 const management = require("./services/management");
 const network = require("./services/network");
@@ -212,6 +213,7 @@ const stopnieCommands = registerStopnieModule(client);
 const dokumentyCommands = registerDokumentyModule(client);
 const propozycjeCommands = registerPropozycjeModule(client);
 const wyplatyCommands = registerWyplatyModule(client);
+const urlopyCommands = registerUrlopyModule(client, userId => db.members[userId] || null);
 
 const commands = [
   new SlashCommandBuilder()
@@ -277,7 +279,7 @@ const commands = [
     .setDescription("Usuń funkcjonariusza z ewidencji.")
     .addUserOption((o) => o.setName("osoba").setDescription("Funkcjonariusz").setRequired(true))
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild),
-].map((command) => command.toJSON()).concat(osadzeniCommands, wezwanieCommands, raportCommands, stopnieCommands, dokumentyCommands, propozycjeCommands, wyplatyCommands);
+].map((command) => command.toJSON()).concat(osadzeniCommands, wezwanieCommands, raportCommands, stopnieCommands, dokumentyCommands, propozycjeCommands, wyplatyCommands, urlopyCommands);
 
 async function registerCommands() {
   const rest = network.configureRest(new REST({ version: "10" })).setToken(TOKEN);
