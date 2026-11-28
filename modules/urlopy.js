@@ -122,7 +122,11 @@ function registerUrlopyModule(client, getMember) {
         const channelId = process.env.URLOPY_CHANNEL_ID;
         const channel = channelId ? await interaction.guild.channels.fetch(channelId).catch(() => null) : interaction.guild.channels.cache.find(c => c.name === "✈️urlop" || c.name === "urlop");
         if (!channel?.isTextBased()) return interaction.editReply(`⚠️ Wniosek #${id} zapisano, ale nie znaleziono kanału urlopowego. Ustaw URLOPY_CHANNEL_ID.`);
-        const sent = await channel.send({ embeds: [card(request)] });
+        const decisionRow = new ActionRowBuilder().addComponents(
+          new ButtonBuilder().setCustomId(`sw_urlop_ok:${request.id}`).setLabel("Zatwierdź").setEmoji("✅").setStyle(ButtonStyle.Success),
+          new ButtonBuilder().setCustomId(`sw_urlop_no:${request.id}`).setLabel("Odrzuć").setEmoji("❌").setStyle(ButtonStyle.Danger)
+        );
+        const sent = await channel.send({ embeds: [card(request)], components: [decisionRow] });
         request.channelId = channel.id; request.messageId = sent.id; save();
         return interaction.editReply(`✅ Wniosek #${id} został złożony i wysłany na ${channel}.`);
       }
