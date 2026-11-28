@@ -146,7 +146,6 @@ function registerUrlopyModule(client, getMember) {
         request.decidedBy = interaction.user.id; request.decidedAt = new Date().toISOString(); request.decisionReason = note || null;
         save();
         const updated = card(request);
-        await interaction.update({ embeds: [updated], components: [] }).catch(async () => {});
         const source = request.channelId ? await interaction.guild.channels.fetch(request.channelId).catch(() => null) : null;
         const msg = source && request.messageId ? await source.messages.fetch(request.messageId).catch(() => null) : null;
         if (msg) await msg.edit({ embeds: [updated], components: [] }).catch(() => {});
